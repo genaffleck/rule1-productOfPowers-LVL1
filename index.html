@@ -254,6 +254,14 @@
             function getRandomInt(min, max) {
                 return Math.floor(Math.random() * (max - min + 1)) + min;
             }
+            function getNonZeroInt(min, max) {
+                let num = 0;
+                while (num === 0) {
+                    num = getRandomInt(min, max);
+                }
+                return num;
+            }
+
             function randomVariable() {
                 const letters = "abcdefghijklmnopqrstuvwxyz";
                 return letters[Math.floor(Math.random() * letters.length)];
@@ -267,8 +275,8 @@
             // Generate product question
             function generateQuestion() {
                 const v = randomVariable();
-                let m = getRandomInt(1, 20);
-                let n = getRandomInt(1, 20);
+                let m = getRandomInt(1, 15);
+                let n = getRandomInt(1, 15);
                 const useCoeffs = Math.random() < 0.5;
 
                 let qTex = "";
@@ -285,8 +293,8 @@
                     steps.push(`\\(= ${v}^{${m}+${n}}\\)`);
                     steps.push(`\\(= ${formatVarPow(v, sum)}\\)`);
                 } else {
-                    const a = getRandomInt(-9, 20);
-                    const b = getRandomInt(-9, 20);
+                    const a = getNonZeroInt(-9, 12);
+                    const b = getNonZeroInt(-9, 12);
                     const sum = m + n;
 
                     qTex = `\\((${a}${formatVarPow(v, m)})(${b}${formatVarPow(
